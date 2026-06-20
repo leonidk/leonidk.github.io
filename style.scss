@@ -32,6 +32,50 @@
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Geist+Mono:wght@100..900&display=swap');
+
+:root {
+  --font-body: 'Newsreader', serif;
+  --font-heading: 'Newsreader', serif;
+  --font-mono: 'Geist Mono', monospace;
+  --base-size: 16px;
+}
+
+/* Update Site Name to match the clean, uppercase aesthetic */
+.site-name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none; /* In case it becomes a link */
+}
+
+/* Update Navigation Links */
+.site-nav .tab-header {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #666;
+    text-decoration: none; /* Removes underline from standard links */
+    border-bottom: 2px solid transparent;
+    background: none;
+    transition: all 0.3s ease;
+}
+
+.site-nav .tab-header:hover {
+    color: #333;
+    background-color: transparent;
+}
+
+.site-nav .tab-header.active {
+    color: #1a1a1a;
+    /* Optional: Add a subtle indicator for the active page if desired */
+}
+
 :root {
   --font-body: 'EB Garamond', serif;
   --font-heading: 'EB Garamond', serif;
