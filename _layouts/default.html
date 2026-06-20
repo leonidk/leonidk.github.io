@@ -61,7 +61,9 @@
             background-color: #f8fbff;
         }
         .tabs {
-          margin-top: 30px;
+          margin-top: 40px;
+          padding-top: 20px;
+          border-top: 1px solid #e0e0e0;
         }
         
         .tab-headers {
@@ -283,6 +285,52 @@
             }
         }
 
+        /* ====================================
+           Site Header — Aarush Sah reference
+           Name left, nav tabs right
+           ==================================== */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 2.5% 14px 2.5%;
+        }
+
+        .site-name {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Override tab-header size/spacing when inside the top nav */
+        .site-nav .tab-header {
+            font-size: 13px;
+            padding: 6px 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 2px solid transparent;
+        }
+
+        .site-nav .tab-header.active {
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+        }
+
+        .header-divider {
+            border: none;
+            border-bottom: 1px solid #d4d4d4;
+            margin: 0;
+            padding: 0;
+        }
+
     </style>
 
 </head>
@@ -291,13 +339,26 @@
     <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
         <tr style="padding:0px">
             <td style="padding:0px">
+
+                <!-- ======================================================
+                     Site Header — name left · section tabs right
+                     (Aarush Sah reference layout)
+                     ====================================================== -->
+                <div class="site-header">
+                    <span class="site-name">Ishaan Ansari</span>
+                    <nav class="site-nav">
+                        <button class="tab-header active" onclick="switchTab(event, 'case-studies')">Case Studies</button>
+                        <button class="tab-header" onclick="switchTab(event, 'blogs')">Writing</button>
+                        <button class="tab-header" onclick="switchTab(event, 'Bookshelf')">Bookshelf</button>
+                        <button class="tab-header" onclick="switchTab(event, 'Services')">Collaboration</button>
+                    </nav>
+                </div>
+                <hr class="header-divider">
+
                 <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
                     <tr style="padding:0px">
                         <td style="padding:2.5%;width:60%;vertical-align:middle">
-                            <h1>
-                Ishaan Ansari
-              </h1>
-              <div style="text-align:justify">
+                            <div style="text-align:justify">
                             <p>I am a <u>Software Engineer in AI</u>, building production-grade systems for enterprises at scale, With experience working across multimodal AI systems. Currently my focus areas are search, retrieval and recommendation systems. 
                             </p>
                             <p>
@@ -342,13 +403,6 @@
                 </table>
 
                 <div class="tabs">
-                    <!-- Tab Headers -->
-                    <div class="tab-headers">
-                        <button class="tab-header active" onclick="switchTab(event, 'case-studies')">Case Studies</button>
-                        <button class="tab-header" onclick="switchTab(event, 'blogs')">Writing</button>
-                        <button class="tab-header" onclick="switchTab(event, 'Bookshelf')">Bookshelf</button>
-                        <button class="tab-header" onclick="switchTab(event, 'Services')">Collaboration</button>
-                    </div>
 
                     <!-- Research Tab Content -->
                     <!-- <div id="research" class="tab-content active">
