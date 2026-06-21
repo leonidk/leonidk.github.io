@@ -1,0 +1,213 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E00L9PT3V9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    
+        gtag('config', 'G-E00L9PT3V9');
+    </script>
+    <title>Writing | Ishaan Ansari</title>
+
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta name="author" content="Ishaan Ansari" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+
+    <style>
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 2.5% 14px 2.5%;
+        }
+
+        .site-name {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .site-nav a {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #666;
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .site-nav a:hover {
+            color: #333;
+        }
+
+        .site-nav a.active {
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+        }
+
+        .header-divider {
+            border: none;
+            border-bottom: 1px solid #d4d4d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Blog post styling */
+        .blog-post {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post:last-child {
+            border-bottom: none;
+        }
+        
+        .blog-post:hover {
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: -15px;
+            margin-bottom: 5px;
+        }
+        
+        .blog-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .blog-title a:hover {
+            color: #9370db !important;
+            transition: color 0.3s ease;
+        }
+        
+        .blog-date {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+            font-style: italic;
+        }
+        
+        .blog-excerpt {
+            margin: 12px 0;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .blog-link {
+            color: #4073ad;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .blog-link:hover {
+            color: #7a52cc;
+            text-decoration: underline;
+        }
+
+        .page-content {
+            padding: 20px 2.5%;
+        }
+    </style>
+
+</head>
+
+<body>
+    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+        <tr style="padding:0px">
+            <td style="padding:0px">
+
+                <!-- Site Header -->
+                <div class="site-header">
+                    <span class="site-name">Ishaan Ansari</span>
+                    <nav class="site-nav">
+                        <a href="index.html">Home</a>
+                        <a href="case-studies.html">Case Studies</a>
+                        <a href="writing.html" class="active">Writing</a>
+                        <a href="bookshelf.html">Bookshelf</a>
+                        <a href="collaboration.html">Collaboration</a>
+                    </nav>
+                </div>
+                <hr class="header-divider">
+
+                <!-- Page Content -->
+                <div class="page-content">
+                    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+                        <tr>
+                            <td style="padding:0% 2.5%;width:100%;vertical-align:middle">
+                                <p>
+                                    I like sharing my thoughts on a variety of topics on my <a href="https://substack.com/@kerneleye">Substack blog</a>. Below are all my blog posts.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+                        {% for post in site.posts %}
+                        {% for cat in post.categories %}
+                        {% if cat == 'blog' %}
+                        <tr>
+                            <td style="padding:2.5%;width:100%;vertical-align:middle">
+                                <div class="blog-post">
+                                    <div class="blog-title">
+                                        <a href="{{post.link}}" target="_blank" style="text-decoration: none; color: #2c3e50;">{{post.title}}</a>
+                                    </div>
+                                    <div class="blog-date">{{ post.date | date: "%B %d, %Y" }}</div>
+                                    <div class="blog-excerpt">{{ post.excerpt }}</div>
+                                    <a href="{{post.link}}" target="_blank" class="blog-link">Read on Substack →</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <!-- Footer -->
+                <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+                    <tr>
+                        <td style="padding:0px">
+                            <br>
+                            <div style="text-align:center; padding: 44px 20px 44px; border-top: 1px solid #eeeeee; margin-top: 10px;">
+                                <p style="color: #999; font-size: 12px;">
+                                    Built with care. Deployed with ❤️
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>
