@@ -12,6 +12,32 @@
 /**************/
 /* BASE RULES */
 /**************/
+// @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+// @font-face {
+//   font-family: 'LatoLocal';
+//   src: url('/Fonts/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
+//   font-weight: 500;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: 'LatoLocal';
+//   src: url('/Fonts/fontawesome-webfont.woff2') format('woff2');
+//   font-weight: 700;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --font-body: 'EB Garamond', serif;
+  --font-heading: 'EB Garamond', serif;
+  --base-size: 16px;
+}
+
 a {
   color: #1772d0;
   text-decoration: none;
@@ -29,20 +55,24 @@ th,
 tr,
 p,
 a {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+  font-family: var(--font-body);
+  line-height: 1.3;             
+  font-size: var(--base-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-display: auto;
 }
 
 strong {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: inherit;
   font-display: auto;
 }
 
 h2 {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 22px;
+  font-family: var(--font-heading);
+  font-size: 24px;
   font-display: auto;
   font-weight: normal;
   padding: 0px;
@@ -51,9 +81,9 @@ h2 {
 }
 
 h3 {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: normal;
   font-display: auto;
   padding: 0px;
   margin: 0px;
@@ -61,7 +91,7 @@ h3 {
 }
 
 h1 {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-family: var(--font-heading);
   font-size: 32px;
   font-weight: normal;
   font-display: auto;
@@ -71,7 +101,6 @@ h1 {
   margin-block-end: 14px;
   margin-left: 0px;
   margin-right: 0px;
-
 }
 
 .one {
@@ -99,7 +128,17 @@ span.highlight {
   background-color: #ffffd0;
 }
 
-// Settled on moving the import of syntax highlighting to the bottom of the CSS
-// ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
-//@import "highlights";
-//@import "svg-icons";
+img {
+  border: 1px solid black;
+  border-radius: 5px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+  margin: 5px;
+}
+
+img.avatar {
+  width: auto;
+  max-width: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
