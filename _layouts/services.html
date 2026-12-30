@@ -1,0 +1,176 @@
+{%- assign svc = site.data.services -%}
+{%- assign canonical = page.url | prepend: site.baseurl | prepend: site.url -%}
+{%- assign mailto = 'mailto:' | append: svc.contact.email | append: '?subject=' | append: svc.contact.subject | uri_escape -%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ page.title | escape }} | {{ site.name | escape }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="{{ site.name | escape }}">
+    <link rel="canonical" href="{{ canonical }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ page.description | escape }}">
+
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="{{ site.baseurl }}/services.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E00L9PT3V9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-E00L9PT3V9');
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": {{ site.name | append: ' - AI Engineering Services' | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "email": {{ svc.contact.email | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "areaServed": {{ svc.contact.area_served | jsonify }},
+        "founder": {
+            "@type": "Person",
+            "name": {{ site.name | jsonify }},
+            "url": {{ site.url | jsonify }}
+        },
+        "sameAs": [
+            {%- for channel in svc.contact.channels %}
+            {{ channel.url | jsonify }}{% unless forloop.last %},{% endunless %}
+            {%- endfor %}
+        ],
+        "makesOffer": [
+            {%- for offer in svc.offerings %}
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": {{ offer.title | jsonify }},
+                    "description": {{ offer.summary | jsonify }}
+                }
+            }{% unless forloop.last %},{% endunless %}
+            {%- endfor %}
+        ]
+    }
+    </script>
+</head>
+
+<body class="svc-page">
+    <div class="svc-wrap">
+        <header class="svc-header">
+            <a class="svc-brand" href="/">{{ site.name | escape }}</a>
+            <nav class="svc-nav" aria-label="Primary">
+                {%- for item in svc.nav %}
+                <a href="{{ item.url }}">{{ item.label | escape }}</a>
+                {%- endfor %}
+            </nav>
+        </header>
+
+        <main>
+            <section class="svc-hero">
+                <h1>{{ svc.hero.heading | escape }}</h1>
+                <p class="svc-lead">{{ svc.hero.lead | escape }}</p>
+                <p class="svc-contact">{{ svc.hero.availability | escape }} Reach me at <a class="svc-mail" href="{{ mailto }}">{{ svc.contact.email }}</a>.</p>
+            </section>
+
+            {{ content }}
+
+            <section class="svc-section" aria-labelledby="svc-offerings">
+                <h2 class="svc-label" id="svc-offerings">What I do</h2>
+                <div class="svc-offers">
+                    {%- for offer in svc.offerings %}
+                    <article class="svc-offer">
+                        <h3>{{ offer.title | escape }}</h3>
+                        <p>{{ offer.summary | escape }}</p>
+                        <ul class="svc-bullets">
+                            {%- for bullet in offer.bullets %}
+                            <li><span aria-hidden="true">&mdash;</span><span>{{ bullet | escape }}</span></li>
+                            {%- endfor %}
+                        </ul>
+                    </article>
+                    {%- endfor %}
+                </div>
+            </section>
+
+            <section class="svc-section" aria-labelledby="svc-steps">
+                <h2 class="svc-label" id="svc-steps">How it works</h2>
+                <ol class="svc-steps">
+                    {%- for step in svc.steps %}
+                    <li>
+                        <span class="svc-step-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                        <div>
+                            <h3 class="svc-step-title">{{ step.title | escape }}</h3>
+                            <p>{{ step.text | escape }}</p>
+                        </div>
+                    </li>
+                    {%- endfor %}
+                </ol>
+            </section>
+
+            <section class="svc-section" aria-labelledby="svc-engagements">
+                <h2 class="svc-label" id="svc-engagements">Ways to work together</h2>
+                <dl class="svc-defs">
+                    {%- for engagement in svc.engagements %}
+                    <div class="svc-def">
+                        <dt>{{ engagement.title | escape }}</dt>
+                        <dd>{{ engagement.text | escape }}</dd>
+                    </div>
+                    {%- endfor %}
+                </dl>
+            </section>
+
+            <section class="svc-section" aria-labelledby="svc-proof">
+                <h2 class="svc-label" id="svc-proof">Why me</h2>
+                <p>{{ svc.proof.text | escape }}</p>
+                <ul class="svc-links">
+                    {%- for link in svc.proof.links %}
+                    <li><a href="{{ link.url }}">{{ link.label | escape }}<svg class="svc-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    {%- endfor %}
+                </ul>
+            </section>
+
+            <section class="svc-section" aria-labelledby="svc-faq">
+                <h2 class="svc-label" id="svc-faq">Common questions</h2>
+                <dl class="svc-defs">
+                    {%- for item in svc.faq %}
+                    <div class="svc-def">
+                        <dt>{{ item.question | escape }}</dt>
+                        <dd>{{ item.answer | escape }}</dd>
+                    </div>
+                    {%- endfor %}
+                </dl>
+            </section>
+
+            <section class="svc-section" aria-labelledby="svc-start">
+                <h2 class="svc-label" id="svc-start">Get started</h2>
+                <p>{{ svc.cta.text | escape }} Email <a class="svc-mail" href="{{ mailto }}">{{ svc.contact.email }}</a> or find me on
+                    {%- for channel in svc.contact.channels %}{% assign left = forloop.length | minus: forloop.index %} <a href="{{ channel.url }}">{{ channel.label | escape }}</a>{% if left > 1 %},{% elsif left == 1 %} and{% endif %}{% endfor -%}.</p>
+            </section>
+        </main>
+
+        <footer class="svc-footer">
+            <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | escape }}</span>
+            <a href="/">Back to home</a>
+        </footer>
+    </div>
+</body>
+
+</html>

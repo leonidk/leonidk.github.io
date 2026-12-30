@@ -1,0 +1,124 @@
+# Copy for the /services/ page. Rendered by _layouts/services.html.
+
+contact:
+  email: mihansari.jh@gmail.com
+  subject: Project inquiry
+  area_served: Worldwide
+  channels:
+    - label: Twitter
+      url: https://twitter.com/iamihansari
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/ishaanansari/
+
+nav:
+  - label: Home
+    url: /
+  - label: Writing
+    url: https://gradientascent101.substack.com/
+  - label: GitHub
+    url: https://github.com/Ishaan-ansari/
+
+hero:
+  heading: Work with me
+  lead: >-
+    Need someone to architect retrieval, build LLM systems, and write the
+    evaluation pipeline? I help teams design, build, and ship production-grade
+    AI, with a current focus on search, retrieval, and recommendation systems.
+  availability: Currently open to a few focused engagements.
+
+offerings:
+  - title: RAG & Agentic Systems
+    summary: >-
+      Production-grade retrieval pipelines and agent architectures that reason
+      over your data, call tools, and run real workflows, with human oversight
+      where it matters.
+    bullets:
+      - Retrieval pipeline over your documents and data
+      - Grounded answers with citations
+      - Tool-using agents with human-in-the-loop review
+      - Evaluation for accuracy and hallucination
+
+  - title: Search, Retrieval & Recommendation
+    summary: >-
+      Search and recommendation systems that surface the right result for the
+      right user, backed by the offline and online evaluation to prove they work.
+    bullets:
+      - Candidate generation and ranking pipelines
+      - Embedding and vector database selection, with cost modeling
+      - Offline metrics and A/B test design
+      - Relevance diagnostics on your current system
+
+  - title: LLM Evaluation & Infrastructure
+    summary: >-
+      For teams shipping LLM features that must stay reliable, observable, and
+      affordable as usage grows. I build the evaluation pipeline and the backend
+      layer around it.
+    bullets:
+      - Evaluation suite and regression harness for what you already run
+      - Tracing, monitoring, and cost and latency budgets
+      - Guardrails and fallbacks for production traffic
+      - Written findings with a prioritized fix list
+
+  - title: MLOps & ML Pipelines
+    summary: >-
+      From raw data to production inference. End-to-end pipelines that keep
+      your models reproducible, monitored, and reliable at scale.
+    bullets:
+      - Data and feature pipelines with versioning
+      - Training and deployment automation
+      - Monitoring for drift and quality
+      - Documentation and handoff to your team
+
+steps:
+  - title: Intro call
+    text: A short call to understand the problem and whether I'm the right fit.
+  - title: Scoped proposal
+    text: Clear deliverables, timeline, and price before any work starts.
+  - title: Build
+    text: I build it with regular check-ins and working demos, so you see progress as it happens.
+  - title: Handoff & support
+    text: Deployed, documented, and handed over, with follow-up support where it makes sense.
+
+engagements:
+  - title: Focused sprint
+    text: >-
+      1 to 4 weeks. A scoped problem and a clear deliverable. Good for
+      architecture reviews, proof-of-concept builds, and fast fixes for critical
+      production bottlenecks.
+  - title: Extended collaboration
+    text: >-
+      Ongoing. Embedded as a technical partner, most useful when you are
+      building something novel and need consistent depth over time.
+  - title: Mentorship
+    text: >-
+      I help undergraduate and master's students break into AI with strategic,
+      no-fluff guidance. Students from diverse backgrounds are especially
+      encouraged to reach out.
+
+proof:
+  text: >-
+    I build production AI systems for a living. I started in computer vision for
+    medical imaging, which taught me how quickly models struggle when real-world
+    data differs from their training data, and I now work on production LLM
+    systems, currently in search, retrieval, and recommendation. I write about
+    what I learn, including how to design reliable LLM evaluation pipelines,
+    what vector databases really cost, and how recommendation systems work, so
+    you can judge how I think before we talk.
+  links:
+    - label: Writing
+      url: https://gradientascent101.substack.com/
+    - label: GitHub
+      url: https://github.com/Ishaan-ansari/
+
+faq:
+  - question: Do you work remotely?
+    answer: Yes. I work with teams anywhere, mostly asynchronously, with scheduled overlap for calls.
+  - question: Who owns the work?
+    answer: You do. Code, data, and documentation are handed over at the end, and I'm happy to sign an NDA before we talk specifics.
+  - question: What size of project do you take on?
+    answer: Anything from a one-week review to an ongoing collaboration. If a project needs more hands than mine, I'll say so up front.
+  - question: What should my first email include?
+    answer: What you're trying to do, what data or system you already have, and your rough timeline. A few sentences is enough, and I'll reply with questions or a time to talk.
+
+cta:
+  text: Tell me what you're building and I'll tell you honestly whether I can help and how I'd approach it.

@@ -6,6 +6,9 @@ The website design is just a modification of [Jon Barron's website](https://jonb
 
 
 
+## services page
+`/services/` is a standalone page, not part of the single-page homepage. `services.html` holds only front matter, `_layouts/services.html` has its own `<head>`, sections and footer, the copy lives in `_data/services.yml`, and `services.scss` compiles to `/services.css`, which only that layout loads. `_layouts/default.html` is the whole homepage and never outputs `{{ content }}`, so new pages need their own layout.
+
 ## issues
 * In general, jekyll will try to build a full page for every post. I skip that by forcing `permalink: /`. This creates multiple entries in sitemap.xml for index.html but is otherwise fine. 
 * If you want multiple paragraphs, consider using `excerpt_separator: <!--more-->` in `_config.yml`, for my own use I didn't need this. 
